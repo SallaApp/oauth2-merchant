@@ -9,3 +9,19 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "daily"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+    versioning-strategy: increase-if-necessary
+    groups:
+      laravel:
+        patterns:
+          - "laravel/*"
+          - "illuminate/*"
+      testing:
+        patterns:
+          - "phpunit/*"
+          - "orchestra/testbench*"
+      dev-deps:
+        dependency-type: "development"
